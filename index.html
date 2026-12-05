@@ -1,890 +1,376 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- 
-
-███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
-█░░░░░░░░░░░░░░█░░░░░░░░░░░░░░█░░░░░░░░░░░░░░█░░░░░░░░░░░░░░████░░░░░░██░░░░░░█░░░░░░░░░░░░░░█░░░░░░░░░░░░░░█░░░░░░██░░░░░░░░█░░░░░░░░░░█░░░░░░██████████░░░░░░█░░░░░░░░░░░░░░█
-█░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░████░░▄▀░░██░░▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀░░██░░▄▀▄▀░░█░░▄▀▄▀▄▀░░█░░▄▀░░░░░░░░░░██░░▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█
-█░░▄▀░░░░░░░░░░█░░░░░░▄▀░░░░░░█░░▄▀░░░░░░▄▀░░█░░▄▀░░░░░░▄▀░░████░░▄▀░░██░░▄▀░░█░░▄▀░░░░░░▄▀░░█░░▄▀░░░░░░░░░░█░░▄▀░░██░░▄▀░░░░█░░░░▄▀░░░░█░░▄▀▄▀▄▀▄▀▄▀░░██░░▄▀░░█░░▄▀░░░░░░░░░░█
-█░░▄▀░░█████████████░░▄▀░░█████░░▄▀░░██░░▄▀░░█░░▄▀░░██░░▄▀░░████░░▄▀░░██░░▄▀░░█░░▄▀░░██░░▄▀░░█░░▄▀░░█████████░░▄▀░░██░░▄▀░░█████░░▄▀░░███░░▄▀░░░░░░▄▀░░██░░▄▀░░█░░▄▀░░█████████
-█░░▄▀░░░░░░░░░░█████░░▄▀░░█████░░▄▀░░██░░▄▀░░█░░▄▀░░░░░░▄▀░░████░░▄▀░░░░░░▄▀░░█░░▄▀░░░░░░▄▀░░█░░▄▀░░█████████░░▄▀░░░░░░▄▀░░█████░░▄▀░░███░░▄▀░░██░░▄▀░░██░░▄▀░░█░░▄▀░░█████████
-█░░▄▀▄▀▄▀▄▀▄▀░░█████░░▄▀░░█████░░▄▀░░██░░▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░████░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀░░█████████░░▄▀▄▀▄▀▄▀▄▀░░█████░░▄▀░░███░░▄▀░░██░░▄▀░░██░░▄▀░░█░░▄▀░░██░░░░░░█
-█░░░░░░░░░░▄▀░░█████░░▄▀░░█████░░▄▀░░██░░▄▀░░█░░▄▀░░░░░░░░░░████░░▄▀░░░░░░▄▀░░█░░▄▀░░░░░░▄▀░░█░░▄▀░░█████████░░▄▀░░░░░░▄▀░░█████░░▄▀░░███░░▄▀░░██░░▄▀░░██░░▄▀░░█░░▄▀░░██░░▄▀░░█
-█████████░░▄▀░░█████░░▄▀░░█████░░▄▀░░██░░▄▀░░█░░▄▀░░████████████░░▄▀░░██░░▄▀░░█░░▄▀░░██░░▄▀░░█░░▄▀░░█████████░░▄▀░░██░░▄▀░░█████░░▄▀░░███░░▄▀░░██░░▄▀░░░░░░▄▀░░█░░▄▀░░██░░▄▀░░█
-█░░░░░░░░░░▄▀░░█████░░▄▀░░█████░░▄▀░░░░░░▄▀░░█░░▄▀░░████████████░░▄▀░░██░░▄▀░░█░░▄▀░░██░░▄▀░░█░░▄▀░░░░░░░░░░█░░▄▀░░██░░▄▀░░░░█░░░░▄▀░░░░█░░▄▀░░██░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀░░░░░░▄▀░░█
-█░░▄▀▄▀▄▀▄▀▄▀░░█████░░▄▀░░█████░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀░░████████████░░▄▀░░██░░▄▀░░█░░▄▀░░██░░▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀░░██░░▄▀▄▀░░█░░▄▀▄▀▄▀░░█░░▄▀░░██░░░░░░░░░░▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█
-█░░░░░░░░░░░░░░█████░░░░░░█████░░░░░░░░░░░░░░█░░░░░░████████████░░░░░░██░░░░░░█░░░░░░██░░░░░░█░░░░░░░░░░░░░░█░░░░░░██░░░░░░░░█░░░░░░░░░░█░░░░░░██████████░░░░░░█░░░░░░░░░░░░░░█
-███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
-███████████████████████████████████████████████████████████████████████████████████████████████████████
-█░░░░░░██████████░░░░░░█░░░░░░░░░░░░░░████░░░░░░░░░░░░░░███░░░░░░░░░░░░░░░░███░░░░░░░░░░░░░░████░░░░░░█
-█░░▄▀░░░░░░░░░░░░░░▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░████░░▄▀▄▀▄▀▄▀▄▀░░███░░▄▀▄▀▄▀▄▀▄▀▄▀░░███░░▄▀▄▀▄▀▄▀▄▀░░████░░▄▀░░█
-█░░▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀░░█░░▄▀░░░░░░░░░░████░░▄▀░░░░░░▄▀░░███░░▄▀░░░░░░░░▄▀░░███░░▄▀░░░░░░▄▀░░████░░▄▀░░█
-█░░▄▀░░░░░░▄▀░░░░░░▄▀░░█░░▄▀░░████████████░░▄▀░░██░░▄▀░░███░░▄▀░░████░░▄▀░░███░░▄▀░░██░░▄▀░░████░░▄▀░░█
-█░░▄▀░░██░░▄▀░░██░░▄▀░░█░░▄▀░░░░░░░░░░████░░▄▀░░░░░░▄▀░░░░█░░▄▀░░░░░░░░▄▀░░███░░▄▀░░██░░▄▀░░████░░▄▀░░█
-█░░▄▀░░██░░▄▀░░██░░▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░████░░▄▀▄▀▄▀▄▀▄▀▄▀░░█░░▄▀▄▀▄▀▄▀▄▀▄▀░░███░░▄▀░░██░░▄▀░░████░░▄▀░░█
-█░░▄▀░░██░░░░░░██░░▄▀░░█░░▄▀░░░░░░░░░░████░░▄▀░░░░░░░░▄▀░░█░░▄▀░░░░░░▄▀░░░░███░░▄▀░░██░░▄▀░░████░░░░░░█
-█░░▄▀░░██████████░░▄▀░░█░░▄▀░░████████████░░▄▀░░████░░▄▀░░█░░▄▀░░██░░▄▀░░█████░░▄▀░░██░░▄▀░░███████████
-█░░▄▀░░██████████░░▄▀░░█░░▄▀░░░░░░░░░░████░░▄▀░░░░░░░░▄▀░░█░░▄▀░░██░░▄▀░░░░░░█░░▄▀░░░░░░▄▀░░████░░░░░░█
-█░░▄▀░░██████████░░▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░████░░▄▀▄▀▄▀▄▀▄▀▄▀░░█░░▄▀░░██░░▄▀▄▀▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░████░░▄▀░░█
-█░░░░░░██████████░░░░░░█░░░░░░░░░░░░░░████░░░░░░░░░░░░░░░░█░░░░░░██░░░░░░░░░░█░░░░░░░░░░░░░░████░░░░░░█
-███████████████████████████████████████████████████████████████████████████████████████████████████████
--->
 
 <head>
 	<meta charset="utf-8">
-	<meta name="description"
-		content="Hi There , I am Rohit Sharma Aka r0x5r. I am a Security Analyst, from Delhi India">
-	<meta name="keywords"
-		content="Rohit Sharma, r0x5r, Rohit Sharma, r0x5r, r0x5r hacker, r0x5r redteam, Bug Bounty Hunter">
+	<meta name="description" content="Rohit Sharma (r0x5r) — Cybersecurity Analyst with 5+ years in penetration testing, bug bounty and security research. Delhi, India.">
+	<meta name="keywords" content="Rohit Sharma, r0x5r, cybersecurity, penetration testing, security analyst, bug bounty, red team, VAPT">
 	<meta name="author" content="Rohit Sharma">
 	<meta http-equiv="x-ua-compatible" content="ie=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#0a0b0f">
 
-	<!-- Title -->
-	<title>Rohit Sharma => InfoSec</title>
-	<!-- Favicon -->
-	<link href="img/favicon.ico" type="image/png" rel="icon">
+	<title>Rohit Sharma — Cybersecurity Analyst | r0x5r</title>
+	<link href="img/favicon.ico" type="image/x-icon" rel="icon">
 
-	<!-- All CSS -->
-	<link href="css/plugins.css" rel="stylesheet" type="text/css">
+	<!-- Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+	<!-- Styles -->
 	<link href="css/main.css" rel="stylesheet" type="text/css">
-	<link href="css/responsive.css" rel="stylesheet" type="text/css">
-	<!-- Google Tag Manager (noscript) -->
-	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFPVGXTN" height="0" width="0"
-			style="display:none;visibility:hidden"></iframe></noscript>
-	<!-- End Google Tag Manager (noscript) -->
 
-
-	<!-- Global site tag (gtag.js) -->
+	<!-- Google Tag Manager -->
+	<script>(function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f); })(window, document, 'script', 'dataLayer', 'GTM-NFPVGXTN');</script>
 </head>
 
-<body id="body" data-spy="scroll" data-target="#menu-list">
+<body id="body">
 
-	<!--  start page loader  -->
-	<div id="preloader">
-		<div class="scroll-static"></div>
-	</div>
-	<!--  end page loader  -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFPVGXTN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-	<!-- begin of main-wrapper -->
-	<div class="main-wrapper">
-		<!-- begin of navbar -->
-		<div class="nav-bar">
-			<!-- begin of scroll-indicator -->
-			<div class="scroll-indicator"></div>
-			<nav>
-				<ul id="menu-list">
-					<li class="nav-item"><a class="active nav-link" href="#body" data-text="Home">
-							<span>01</span>Home
-						</a></li>
-					<li class="nav-item"><a class="nav-link" href="#about" data-text="About">
-							<span>02</span>About
-						</a></li>
-					<li class="nav-item"><a class="nav-link" href="#experience" data-text="Experience">
-							<span>03</span>Experience
-						</a></li>
-					<li class="nav-item"><a class="nav-link" href="#hobbies" data-text="Hobbies">
-							<span>04</span>Hobbies
-						</a></li>
-					<li class="nav-item"><a class="nav-link" href="#certification" data-text="Certification">
-							<span>05</span>Certification
-						</a></li>
-					<li class="nav-item"><a class="nav-link" href="#education" data-text="Education">
-							<span>06</span>Education
-						</a></li>
-					<li class="nav-item"><a class="nav-link" href="#achievements" data-text="Achievements">
-							<span>07</span>Achievements
-						</a></li>
-					<li class="nav-item"><a class="nav-link" href="#contact" data-text="Contact">
-							<span>08</span>Contact
-						</a></li>
+	<!-- Animated background -->
+	<div class="bg-grid" aria-hidden="true"></div>
+	<div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+	<div class="bg-glow bg-glow--two" aria-hidden="true"></div>
 
-					<!--<li class="nav-item"><a class="nav-link" href="#buyMeACoffe" data-text="Buy me a Coffee">
-					<span>11</span>Buy me a Coffee
-				</a></li>-->
-				</ul> <br><br><br>
+	<!-- Progress bar -->
+	<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+	<!-- Header -->
+	<header class="site-header" id="siteHeader">
+		<div class="container">
+			<a class="brand" href="#body" aria-label="Home">
+				<span class="brand-mark">&lt;r0x5r/&gt;</span>
+				<span class="brand-name">ROHIT SHARMA</span>
+			</a>
+			<nav class="site-nav" id="siteNav" aria-label="Main navigation">
+				<a href="#about">About</a>
+				<a href="#experience">Experience</a>
+				<a href="#skills">Skills</a>
+				<a href="#achievements">Achievements</a>
+				<a href="#contact">Contact</a>
 			</nav>
-
+			<a href="Resume.pdf" class="btn btn--ghost header-cta" target="_blank" rel="noopener">
+				<span class="btn-dot"></span> Resume <span aria-hidden="true">↗</span>
+			</a>
+			<button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+				<span></span><span></span><span></span>
+			</button>
 		</div>
-		<!-- end of navbar -->
-		<!-- begin of main-content -->
-		<div class="main-content">
-			<!-- begin of header -->
-			<header>
-				<div class="container-fluid">
-					<div class="row">
-						<div class="col-7">
-							<!-- logo -->
-							<div class="logo">
-								<a style="color: rgb(255, 6, 6); text-shadow: rgb(255, 19, 19) 2px 3px 19px;"
-									href="https://r0x5r.github.io/"><strong>[Rohit Sharma<img src="img/programming.ico"
-											alt="Computer man" style="width:32px;height:32px;">r0x5r]</strong></a>
-							</div>
-						</div>
-						<div class="col-5">
-							<a href="https://r0x5r.github.io/My-Portfolio" target="_blank"
-								class="default-btn header-action-btn"><i class="ti-agenda"></i>Portfolio</a>&nbsp;
-							<div class="default-btn menu-btn">
-								<i class="ti-menu"></i>
-								<i class="ti-close"></i>
-							</div>
-							<!--<div class="col-5">
-								<a href="https://r0x5r.github.io/My-Portfolio" target="_blank"
-									class="default-btn header-action-btn">
-									<i class="ti-agenda"></i>Portfolio
-								</a>
-								&nbsp;
-								<div class="default-btn menu-btn">
-									<i class="ti-menu"></i>
-									<i class="ti-close"></i>
-								</div>
-							</div>-->
+	</header>
 
-						</div>
-					</div>
+	<main class="container">
+
+		<!-- Hero -->
+		<section class="hero" id="home">
+			<div class="hero-copy">
+				<div class="eyebrow"><span class="pulse"></span> Available for collaborations · Delhi, IN</div>
+				<p class="hero-kicker">Hi, I'm</p>
+				<h1 class="hero-title">Rohit Sharma<span class="hero-handle">/ r0x5r</span></h1>
+				<h2 class="hero-role">Cybersecurity Analyst <span class="caret">_</span></h2>
+				<p class="hero-lead">5+ years breaking things responsibly. Web, API, mobile, network, cloud &amp; thick-client pentesting. 510+ vulnerabilities found, 2 CVEs, 50+ Hall of Fame recognitions.</p>
+				<div class="hero-actions">
+					<a href="#experience" class="btn btn--primary">Explore my work <span aria-hidden="true">→</span></a>
+					<a href="#contact" class="btn btn--ghost">Let's talk</a>
+					<a href="https://github.com/r0x5r" class="icon-btn" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+					<a href="https://www.linkedin.com/in/r0x5r/" class="icon-btn" target="_blank" rel="noopener" aria-label="LinkedIn">IN</a>
+					<a href="https://r0x5r.medium.com" class="icon-btn" target="_blank" rel="noopener" aria-label="Blog">MD</a>
 				</div>
-			</header>
-			<!-- end of header -->
-
-			<!-- begin of home-wrapper -->
-			<div class="home-wrapper">
-				<div class="container-fluid">
-					<div class="row align-items-center">
-						<div class="col-md-5 col-sm-5">
-							<div class="hero-img wow fadeIn" data-wow-delay=".2s">
-								<div class="shape"></div>
-								<!-- hero image -->
-								<img class="img-fluid" src="img/Robot.png" alt="">
-							</div><br><br>
-							<iframe style="pointer-events: none;" data-wow-delay=".2s"
-								src="https://free.timeanddate.com/clock/i83jkenu/n1595/fn17/fs16/fcf90/tc111/pct/avb/ftb/bas2/bat8/bac111/pa8/tt0/tw1/th1/ta1/tb4"
-								frameborder="1" width="360" height="60" allowtransparency="true"></iframe>
-
-						</div>
-
-						<div class="col-md-7 col-sm-7">
-							<div class="hero-content">
-								<h2 class="intro-name">
-									<span style="color: rgb(0, 243, 0); text-shadow: rgb(81, 255, 0) 2px 3px 19px ;"
-										class="wow slideInLeft" data-wow-delay=".2s">Hello World !</span>
-									<span style="color: rgb(80, 83, 251); text-shadow: rgb(10, 0, 148) 2px 3px 19px;"
-										class="wow slideInLeft" data-wow-delay=".5s"><strong>I'm Rohit Sharma</strong>
-									</span>
-								</h2>
-								<p>
-									<span class="wow slideInLeft" data-wow-delay=".5s">Security Analyst | Bug Hunter |
-										Security Researcher | CTF Player</span>
-								</p>
-							</div>
-						</div>
+				<div class="hero-stats">
+					<div class="stat"><strong data-count="5">5</strong><span>+ Years</span></div>
+					<div class="stat"><strong data-count="510">510</strong><span>+ Vulns</span></div>
+					<div class="stat"><strong data-count="50">50</strong><span>+ HoF</span></div>
+					<div class="stat"><strong data-count="2">2</strong><span> CVEs</span></div>
+				</div>
+			</div>
+			<div class="hero-visual" aria-hidden="true">
+				<div class="terminal">
+					<div class="terminal-bar"><span></span><span></span><span></span><em>r0x5r@portfolio:~</em></div>
+					<div class="terminal-body">
+						<p><span class="t-muted">$</span> whoami</p>
+						<p class="t-green">rohit sharma — security analyst</p>
+						<p><span class="t-muted">$</span> cat focus.txt</p>
+						<p>VAPT · Red Teaming · Bug Bounty</p>
+						<p><span class="t-muted">$</span> ./scan --target production</p>
+						<p class="t-cyan">[+] 510 findings validated</p>
+						<p class="t-cyan">[+] 2 CVEs published</p>
+						<p class="t-cyan">[+] 50+ Hall of Fame</p>
+						<p><span class="t-muted">$</span> <span class="caret">_</span></p>
 					</div>
 				</div>
 			</div>
-			<!-- end of home-wrapper -->
+		</section>
 
-			<!-- begin of about-wrapper -->
-			<div id="about" class="wrapper about-wrapper">
-				<div class="container-fluid">
-					<div class="row">
-						<div class="col-md-12">
-							<!-- section heading -->
+		<!-- About -->
+		<section class="section reveal" id="about">
+			<div class="section-head">
+				<span class="section-num">01</span>
+				<h2 class="section-title">About <span>me</span></h2>
+				<p class="section-sub">A bit about the human behind the terminal.</p>
+			</div>
+			<div class="about-grid">
+				<div class="glass card about-main">
+					<p>Cybersecurity Analyst with <strong>5+ years of experience</strong> in penetration testing across Web, API, Network, Mobile (Android/iOS), Thick Client, and Cloud environments. Identified <strong>510+ vulnerabilities</strong> across startup and enterprise environments through manual security testing and VAPT assessments.</p>
+					<p>Experienced in Black-box and Gray-box testing, PCI DSS assessments, ATM &amp; Kiosk penetration testing, scope validation, and security quality assurance. Skilled in security testing, cloud audits, and AI-driven security automation, with industry recognition through <strong>50+ Hall of Fame</strong> acknowledgments and <strong>2 CVEs</strong>.</p>
+					<p class="muted">Diploma in Cyber Security (Craw Security, 2020–21) · BCA, Mewar Institute of Management (2021–24). Delhi, India.</p>
+					<div class="chips">
+						<span class="chip">VAPT</span><span class="chip">Red Teaming</span><span class="chip">Bug Bounty</span>
+						<span class="chip">Cloud Security</span><span class="chip">PCI DSS</span><span class="chip">AI Automation</span>
+					</div>
+				</div>
+				<div class="glass card about-side">
+					<h3 class="mini-title">Quick facts</h3>
+					<ul class="fact-list">
+						<li><span>Location</span><b>Delhi, India</b></li>
+						<li><span>Email</span><b>sharmarohit64187@gmail.com</b></li>
+						<li><span>Phone</span><b>+91 7827066623</b></li>
+						<li><span>Handle</span><b>@r0x5r</b></li>
+						<li><span>Focus</span><b>Offensive Security</b></li>
+					</ul>
+					<a href="https://r0x5r.medium.com" class="text-link" target="_blank" rel="noopener">Read my blog <span aria-hidden="true">↗</span></a>
+				</div>
+			</div>
+		</section>
 
-							<h3 class="wrapper-heading">About Me</h3>
-
-							<h4 class="about-sub-heading"><strong>Hi, I am Rohit Sharma and here is some detail about
-									me.</strong></h4>
-							<p class="about-text">I am <strong class="skill" id="sk">a Cybersecurity Analyst</strong>
-								with <strong class="skill" id="sk">5+ years of experience</strong> in penetration
-								testing across Web, API, Network, Mobile (Android/iOS), Thick Client, and Cloud
-								environments. I have identified <strong class="skill" id="sk">510+ vulnerabilities</strong>
-								through manual security testing and VAPT assessments for startups and enterprises, with
-								industry recognition through <strong class="skill" id="pr">50+ Hall of Fame
-									acknowledgments and 2 CVEs</strong>.
-							</p>
-							<div class="skill-percent wow slideInLeft" data-wow-delay=".14s" style="width: 97%"></div>
-							<div class="skill-percent wow slideInLeft" data-wow-delay=".14s" style="width: 97%"></div>
-
-							<p class="about-text">I have completed my <strong>Diploma in Cyber Security</strong>
-								(2020–2021) from <strong style="color: crimson; font-size: large;">Craw Security</strong>,
-								and my <strong>Bachelor of Computer Application (BCA)</strong> from Mewar Institute of
-								Management (2021–2024).</p>
-
-							<p class="about-text">I work with <strong class="skill" id="sk">Web &amp; API PT, Mobile
-									(Android/iOS) PT, Internal &amp; External Network PT, Thick Client PT</strong>,
-								<strong class="skill" id="sk">PCI DSS assessments, ATM &amp; Kiosk PT, Cloud Security
-									audits (AWS, Azure, GCP, M365)</strong>, and <strong class="skill" id="sk">AI-driven
-									security automation</strong>. I'm continuously exploring <strong class="skill"
-									id="pr">Red Team Attack Vectors</strong> and advancing my skills on <b id="pt">TryHackMe</b>
-								and <b id="pt">Hackthebox platform</b>.
-							</p>
-
-							<p class="about-text">I use tools like <strong class="tool" id="st">Burp Suite</strong>,
-								<strong class="tool" id="st">Metasploit</strong>, <strong class="tool"
-									id="st">Nmap</strong>, <strong class="tool" id="st">OWASP ZAP</strong>, <strong
-									class="tool" id="st">Postman</strong>, <strong class="tool" id="st">Acunetix</strong>,
-								<strong class="tool" id="st">Nikto</strong>, <strong class="tool" id="st">DirBuster</strong>,
-								<strong class="tool" id="st">Kali Linux</strong>, <strong class="tool" id="st">MobSF</strong>,
-								<strong class="tool" id="st">Frida</strong>, and <strong class="tool" id="st">Nuclei</strong>,
-								with scripting in <strong class="skill" id="sk">Python</strong> and <strong class="skill"
-									id="sk">Bash</strong>. I am also actively looking for collaborations with InfoSec
-								members for <strong class="skill" id="pr">Red Teaming</strong>.</p>
-
-							<a href="https://r0x5r.medium.com" target="_blank" class="default-btn"><i
-									class="ti-agenda"></i>My Blog</a>
-							<a href="https://r0x5r.github.io/Resume.pdf" target="_blank" class="default-btn"><i
-									class="ti-agenda"></i>Download My Resume</a>
-
-							<!-- social profile links -->
-							<div class="social-links">
-								<span>Connect with Me </span>
-								<ul>
-									<li><a href="https://twitter.com/ROHITSH42367350" data-text="X" target="_blank"><i
-												class="ti-twitter"></i></a></li>
-									<li><a href="https://www.linkedin.com/in/r0x5r/" data-text="LI" target="_blank"><i
-												class="ti-linkedin"></i></a></li>
-									<li><a href="https://www.github.com/r0x5r/" data-text="Git" target="_blank"><i
-												class="ti-github"></i></a></li>
-								</ul>
-							</div>
+		<!-- Experience -->
+		<section class="section reveal" id="experience">
+			<div class="section-head">
+				<span class="section-num">02</span>
+				<h2 class="section-title">Where I've <span>worked</span></h2>
+				<p class="section-sub">Roles, impact and the numbers behind them.</p>
+			</div>
+			<div class="timeline">
+				<article class="glass card job">
+					<div class="job-head">
+						<div>
+							<h3 class="job-title">Security Analyst</h3>
+							<p class="job-company">Netsentries</p>
 						</div>
+						<span class="job-date">Aug 2026 — Present · Remote</span>
+					</div>
+					<ul>
+						<li>Penetration testing for banking clients across GCC countries, delivering actionable remediation recommendations.</li>
+						<li>Internal network PT across 250+ IPs and onsite assessments covering 25K+ IPs.</li>
+						<li>Gray-box web application and API penetration testing; PT of 15+ iOS and 15+ Android applications plus thick clients.</li>
+						<li>PCI DSS segmentation assessments and onsite ATM &amp; kiosk PT for banking environments.</li>
+						<li>Built an AI-powered pentest reporting platform, reducing report writing time from 4 hours to 2 hours (50%).</li>
+					</ul>
+				</article>
+
+				<article class="glass card job">
+					<div class="job-head">
+						<div>
+							<h3 class="job-title">Security Analyst</h3>
+							<p class="job-company">Breachlock</p>
+						</div>
+						<span class="job-date">Nov 2024 — Aug 2026 · Remote, IN</span>
+					</div>
+					<ul>
+						<li>510+ black-box and gray-box pentests across web, API, Android/iOS, thick client and networks (~12 validated findings per assessment).</li>
+						<li>QA of other pentesters' findings and reports; reduced scope validation time from 2 days to ~1 hour.</li>
+						<li>PCI DSS, phishing, OSINT and cloud security audits across AWS, Azure, GCP and Microsoft 365.</li>
+						<li>300+ manual tests, 110+ retests, 1,500+ IPs covered — improved remediation accuracy by 35%.</li>
+						<li>Mentored junior analysts in pentest methodologies and report quality.</li>
+					</ul>
+				</article>
+
+				<article class="glass card job">
+					<div class="job-head">
+						<div>
+							<h3 class="job-title">Security Analyst Trainee</h3>
+							<p class="job-company">Appzlogic</p>
+						</div>
+						<span class="job-date">Jul 2024 — Oct 2024 · Gurugram, IN</span>
+					</div>
+					<ul>
+						<li>14+ pentest assessments across web, API and Android; manually identified 120+ vulnerabilities.</li>
+						<li>Developed security test cases and performed manual security testing.</li>
+						<li>Led SAST, DAST and VAPT assessments with actionable remediation recommendations.</li>
+						<li>Created security awareness tasks for technical and non-technical staff.</li>
+					</ul>
+				</article>
+
+				<article class="glass card job">
+					<div class="job-head">
+						<div>
+							<h3 class="job-title">Cyber Security Intern</h3>
+							<p class="job-company">Cyber Cell, Gurugram</p>
+						</div>
+						<span class="job-date">Jul 2021 — Aug 2021</span>
+					</div>
+					<ul>
+						<li>Assisted in cybersecurity investigations, incident response and digital forensics.</li>
+						<li>Prepared security assessment reports; worked on cryptography, OSINT, cyber law and email security.</li>
+					</ul>
+				</article>
+
+				<article class="glass card job">
+					<div class="job-head">
+						<div>
+							<h3 class="job-title">Freelance Cyber Security Analyst</h3>
+							<p class="job-company">Various Clients &amp; Startups</p>
+						</div>
+						<span class="job-date">Jan 2021 — May 2024 · Remote</span>
+					</div>
+					<ul>
+						<li>Pentesting for startups and businesses; contributed to a 30% reduction in client vulnerabilities.</li>
+						<li>Security assessment for a proprietary trading firm with $3.7M+ weekly payouts.</li>
+						<li>Found critical flaws in a crypto startup's platform, improving security measures by 25%.</li>
+						<li>OWASP Top 10 research and part-time bug bounty engagements with payouts.</li>
+					</ul>
+				</article>
+
+				<article class="glass card job">
+					<div class="job-head">
+						<div>
+							<h3 class="job-title">Independent Security Researcher</h3>
+							<p class="job-company">Bug Hunting &amp; Research</p>
+						</div>
+						<span class="job-date">Jan 2021 — Present</span>
+					</div>
+					<ul>
+						<li>Discovered and reported CVE-2022-3774 and CVE-2023-5302.</li>
+						<li>50+ Hall of Fame acknowledgments from Apple, NVIDIA, Red Hat, Lenovo, Drexel University and others.</li>
+						<li>Participated in the OSS.GG Hackathon, reporting critical vulnerabilities and earning industry recognition.</li>
+					</ul>
+				</article>
+			</div>
+		</section>
+
+		<!-- Skills -->
+		<section class="section reveal" id="skills">
+			<div class="section-head">
+				<span class="section-num">03</span>
+				<h2 class="section-title">Tools &amp; <span>skills</span></h2>
+				<p class="section-sub">What I reach for when things get interesting.</p>
+			</div>
+			<div class="skills-grid">
+				<div class="glass card skill-col">
+					<h3 class="mini-title">Core testing</h3>
+					<div class="bar"><div class="bar-top"><span>Web Application Pentesting</span><b>95%</b></div><div class="bar-track"><i style="--w:95%"></i></div></div>
+					<div class="bar"><div class="bar-top"><span>API Pentesting</span><b>92%</b></div><div class="bar-track"><i style="--w:92%"></i></div></div>
+					<div class="bar"><div class="bar-top"><span>Mobile (Android/iOS) PT</span><b>88%</b></div><div class="bar-track"><i style="--w:88%"></i></div></div>
+					<div class="bar"><div class="bar-top"><span>Network &amp; Thick Client PT</span><b>85%</b></div><div class="bar-track"><i style="--w:85%"></i></div></div>
+					<div class="bar"><div class="bar-top"><span>Cloud Security (AWS/Azure/GCP)</span><b>82%</b></div><div class="bar-track"><i style="--w:82%"></i></div></div>
+				</div>
+				<div class="glass card skill-col">
+					<h3 class="mini-title">Toolbox</h3>
+					<div class="chips chips--tools">
+						<span class="chip">Burp Suite</span><span class="chip">Metasploit</span><span class="chip">Nmap</span>
+						<span class="chip">OWASP ZAP</span><span class="chip">Postman</span><span class="chip">Acunetix</span>
+						<span class="chip">Nikto</span><span class="chip">DirBuster</span><span class="chip">Kali Linux</span>
+						<span class="chip">MobSF</span><span class="chip">Frida</span><span class="chip">Nuclei</span>
+						<span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Linux / TCP/IP</span>
+					</div>
+					<h3 class="mini-title spaced">Frameworks &amp; standards</h3>
+					<div class="chips">
+						<span class="chip">OWASP Top 10</span><span class="chip">OWASP MSTG</span>
+						<span class="chip">OWASP MASVS</span><span class="chip">PCI DSS</span>
+						<span class="chip">SAST / DAST</span><span class="chip">Black / Gray / White-box</span>
 					</div>
 				</div>
 			</div>
+		</section>
 
-			<!-- end of about-wrapper -->
-			<!-- begin of skills-wrapper -->
-			<div id="skills" class="wrapper skills-wrapper">
-				<div class="container-fluid">
-					<div class="row">
-						<div class="col-md-6 margin-on-md">
-							<!-- section heading -->
-							<h3 class="wrapper-heading">Skills</h3>
-
-							<!-- skill item -->
-							<div class="skill-item">
-								<p>Web Application Penetration Testing</p>
-								<div class="skill-wrap">
-									<div class="skill-percent wow slideInLeft" style="width:90%"></div>
-								</div>
-							</div>
-							<!-- skill item -->
-							<div class="skill-item">
-								<p>API Penetration Testing</p>
-								<div class="skill-wrap">
-									<div class="skill-percent wow slideInLeft" style="width:90%"></div>
-								</div>
-							</div>
-							<!-- skill item -->
-							<div class="skill-item">
-								<p>Data Communication & Networking</p>
-								<div class="skill-wrap">
-									<div class="skill-percent wow slideInLeft" data-wow-delay=".1s" style="width:50%">
-									</div>
-								</div>
-							</div>
-							<!-- skill item -->
-							<div class="skill-item">
-								<p>Operating System Linux/Windows</p>
-								<div class="skill-wrap">
-									<div class="skill-percent wow slideInLeft" data-wow-delay=".2s" style="width:90%">
-									</div>
-								</div>
-							</div>
-							<!-- skill item -->
-							<div class="skill-item">
-								<p>Bash-Scripting Language</p>
-								<div class="skill-wrap">
-									<div class="skill-percent wow slideInLeft" data-wow-delay=".3s" style="width:90%">
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-6">
-							<!-- section heading -->
-							<br><br><br><br>
-							<!-- skill item -->
-							<div class="skill-item">
-								<p>Python</p>
-								<div class="skill-wrap">
-									<div class="skill-percent wow slideInLeft" style="width:55%"></div>
-								</div>
-							</div>
-							<!-- skill item -->
-							<!-- skill item -->
-							<div class="skill-item">
-								<p>C/C++</p>
-								<div class="skill-wrap">
-									<div class="skill-percent wow slideInLeft" style="width:40%"></div>
-								</div>
-							</div>
-							<!-- skill item -->
-							<div class="skill-item">
-								<p>Git Hub</p>
-								<div class="skill-wrap">
-									<div class="skill-percent wow slideInLeft" data-wow-delay=".1s" style="width:70%">
-									</div>
-								</div>
-							</div>
-							<div class="skill-item">
-								<p>Burpsuite</p>
-								<div class="skill-wrap">
-									<div class="skill-percent wow slideInLeft" data-wow-delay=".1s" style="width:90%">
-									</div>
-								</div>
-							</div>
-
-							<!-- skill item -->
-						</div>
-					</div>
-				</div>
+		<!-- Achievements -->
+		<section class="section reveal" id="achievements">
+			<div class="section-head">
+				<span class="section-num">04</span>
+				<h2 class="section-title">Achievements &amp; <span>proof</span></h2>
+				<p class="section-sub">CVEs, halls of fame and a few nice letters.</p>
 			</div>
-			<!-- end of skills-wrapper -->
-
-			<!-- begin of experience-wrapper -->
-			<div id="experience" class="wrapper experience-wrapper">
-				<div class="container-fluid">
-					<div class="row">
-						<div class="col-md-12">
-							<!-- section heading -->
-							<h3 class="wrapper-heading">Experience</h3>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company"><b>Netsentries</b></h4>
-								<p style="color: rgb(252, 156, 13);" class="position-name"><b>Security Analyst</b></p>
-								<p class="mute-text">Aug 2026 - Present | Remote</p>
-								<ul>
-									<li>• Penetration testing for banking clients across GCC countries, delivering
-										actionable remediation recommendations.</li>
-									<li>• Internal network PT across 250+ IPs and onsite assessments covering 25K+ IPs.</li>
-									<li>• Gray-box web application and API penetration testing.</li>
-									<li>• PT of 15+ iOS and 15+ Android applications, plus thick client applications.</li>
-									<li>• PCI DSS segmentation assessments and onsite ATM &amp; kiosk PT for banking
-										environments.</li>
-									<li>• Built an AI-powered pentest reporting platform, reducing report writing time
-										from 4 hours to 2 hours (50%).</li>
-								</ul>
-
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company"><b>Breachlock</b></h4>
-								<p style="color: rgb(252, 156, 13);" class="position-name"><b>Security Analyst</b></p>
-								<p class="mute-text">Nov 2024 - Aug 2026 | Remote, India</p>
-								<ul>
-									<li>• 510+ black-box and gray-box pentests across web, API, Android/iOS, thick
-										client, and internal/external networks (~12 validated findings per assessment).</li>
-									<li>• Quality assurance: reviewed and validated other pentesters' findings and
-										reports; reduced scope validation time from 2 days to ~1 hour.</li>
-									<li>• PCI DSS, phishing assessments, OSINT investigations, and cloud security audits
-										across AWS, Azure, GCP, and Microsoft 365.</li>
-									<li>• 300+ manual security tests, 110+ retests, assessments covering 1,500+ IPs,
-										improving remediation accuracy by 35%.</li>
-									<li>• Mentored junior security analysts in penetration testing methodologies and
-										report quality.</li>
-								</ul>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company"><b>Appzlogic</b></h4>
-								<p style="color: rgb(252, 156, 13);" class="position-name"><b>Security Analyst Trainee</b></p>
-								<p class="mute-text">Jul 2024 - Oct 2024 | Gurugram, India</p>
-								<ul>
-									<li>• 14+ pentest assessments across web, API, and Android applications; manually
-										identified 120+ security vulnerabilities.</li>
-									<li>• Developed security test cases and performed manual security testing.</li>
-									<li>• Led SAST, DAST, and VAPT assessments with actionable remediation
-										recommendations.</li>
-									<li>• Created security awareness tasks for technical and non-technical staff.</li>
-								</ul>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company"><b>Freelance</b></h4>
-								<p style="color: rgb(252, 156, 13);" class="position-name"><b>Cyber Security Analyst, Various Clients &amp; Startups</b></p>
-								<p class="mute-text">Jan 2021 - May 2024 | Remote</p>
-								<ul>
-									<li>• Penetration testing for startups and businesses, identifying critical
-										vulnerabilities and recommending remediation.</li>
-									<li>• Security assessment for a proprietary trading firm with $3.7M+ weekly
-										payouts; contributed to a 30% reduction in client vulnerabilities.</li>
-									<li>• Identified critical flaws in a crypto startup's platform, improving security
-										measures by 25%.</li>
-									<li>• OWASP Top 10 research and part-time bug bounty engagements with payouts.</li>
-								</ul>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company"><b>Bug Hunting &amp; Research</b></h4>
-								<p style="color: rgb(252, 156, 13);" class="position-name"><b>Independent Security
-										Researcher</b></p>
-								<p class="mute-text">Jan 2021 - Present</p>
-								<ul>
-									<li>• Discovered and reported CVE-2022-3774 and CVE-2023-5302.</li>
-									<li>• 50+ Hall of Fame acknowledgments from Apple, NVIDIA, Red Hat, Lenovo, Drexel
-										University and others worldwide.</li>
-									<li>• Participated in the OSS.GG Hackathon, reporting critical vulnerabilities and
-										earning industry recognition.</li>
-								</ul>
-							</div>
-						</div>
-
-
-						<!--<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company"><b>Genpact, Hyderabad</b></h4>
-								<p style="color: rgb(252, 156, 13);" class="position-name"><b>Process Developer</b></p>
-								<p class="mute-text">Feb 2019 - April 2022</p>
-								<ul>
-									<li>• Worked as a Technical support where we troubleshoot and resolve the issues
-										with Web Pages, domains, hosting, email services, email marketing, website
-										security, SSL and SEO services of GoDaddy.</li>
-									<li>• Worked on Facebook's SRT Tool to develop a Search Engine Platform.</li>
-								</ul>
-							</div>
-						</div>-->
-
-						<!--<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company"><b>EC-Council, Hyderabad</b></h4>
-								<p style="color: rgb(252, 156, 13);" class="position-name"><b>Research Associate</b></p>
-								<p class="mute-text">July 2017 - August 2018</p>
-								<ul>
-									<li>• Worked on Information Security projects and developed Courseware for Industry
-										standard certifications like CEH, CND, ECSA of EC-Council and tested iLabs.</li>
-								</ul>
-							</div>
-						</div>-->
-
-					</div>
+			<div class="cards-grid">
+				<div class="glass card info-card">
+					<span class="card-icon">◆</span>
+					<h3 class="mini-title">CVEs</h3>
+					<p><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-3774" target="_blank" rel="noopener">CVE-2022-3774 ↗</a></p>
+					<p><a href="https://cve.org/CVERecord?id=CVE-2023-5302" target="_blank" rel="noopener">CVE-2023-5302 ↗</a></p>
 				</div>
-			</div>
-			<!-- end of experience-wrapper -->
-
-
-			<!-- begin of hall offame-wrapper -->
-			<div id="hall" class="wrapper experience-wrapper">
-				<div class="container-fluid">
-					<div class="row">
-						<div class="col-md-12">
-							<h3 class="wrapper-heading">Hobbies</h3>
-						</div>
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">CTF [ THM]</h4>
-								<h4 class="company">CTF [ HTB-Noob]</h4>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Research and explore new technologies</h4>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Bug Hunting</h4>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Reading security incidents</h4>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Automation</h4>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">#</h4>
-							</div>
-						</div>
-
-					</div>
+				<div class="glass card info-card">
+					<span class="card-icon">✦</span>
+					<h3 class="mini-title">Hall of Fame</h3>
+					<p>Apple (10) · NVIDIA (Oct 2022) · Red Hat (Jul 2022) · Lenovo (May 2022)</p>
+					<p class="muted">50+ recognitions worldwide.</p>
 				</div>
-			</div>
-			<!-- end of walloffame-wrapper			
-
-
-
-			<!-- begin of certs-wrapper  -->
-			<div id="certifications" class="wrapper experience-wrapper">
-				<div class="container-fluid">
-					<div class="row">
-						<div class="col-md-12">
-							<!-- section heading -->
-							<h3 class="wrapper-heading">Certifications & Achievements</h3>
-						</div>
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">CEH Practical (Certified Ethical Hacker)</h4>
-								<p style="color: rgb(255, 167, 34);" class="position-name">EC-Council</p>
-								<p class="mute-text"><a
-										href="https://drive.google.com/file/d/1p3gwdNqGlTLrmBfB_0hI9G2Q97iUQ3dY/view?usp=drive_link"
-										target="_blank">Verify Certificate</a></p>
-								<p class="mute-text">Credential ID : ECC5473261908</p>
-								<p class="mute-text">July 2024</p>
-							</div>
-						</div>
-
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Advanced Networking </h4>
-								<p style="color: rgb(255, 167, 34);" class="position-name">Craw Security</p>
-								<p class="mute-text"><a
-										href="https://drive.google.com/file/d/1sgLKbA45ClNk4fxH2H9SiDg7nO0ayB00/view"
-										target="_blank">Verify Certificate</a></p>
-								<p class="mute-text">Credential ID: CRAWEN-6827881/L4 </p>
-								<p class="mute-text">Dec 2020</p>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Web Application Security (WEBPT) </h4>
-								<p style="color: rgb(255, 167, 34);" class="position-name">Craw Security</p>
-								<p class="mute-text"><a
-										href="https://drive.google.com/file/d/1Fwk_12LaEjrXLdxjDOKrE3SDIcZzv6WA/view"
-										target="_blank">Verify Certificate</a></p>
-								<p class="mute-text">Credential ID: CRAWEN-6827881/L-7 </p>
-								<p class="mute-text">December 2020</p>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Python Certificate</h4>
-								<p style="color: rgb(255, 167, 34);" class="position-name">Craw Security</p>
-								<p class="mute-text"><a
-										href="https://drive.google.com/file/d/1vzhDi47fLk4w8gJ2I1eE1aE2yRsSKxaj/view"
-										target="_blank">Verify Certificate</a></p>
-								<p class="mute-text">Credential ID: CRAWEN-6827881/L-7 </p>
-								<p class="mute-text">February 2021</p>
-							</div>
-						</div>
-
-
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Pentration Testing and Security Analyst</h4>
-								<p style="color: rgb(255, 167, 34);" class="position-name">Craw Security</p>
-								<p class="mute-text"><a
-										href="https://drive.google.com/file/d/1Aa06wJNEWllVUOJALH7fxzi-nY36x1FE/view"
-										target="_blank">Verify Certificate</a></p>
-								<p class="mute-text">Credential ID: CRAWEN-6827881/L-7 </p>
-								<p class="mute-text">February 2021</p>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Cyber Forensics & Investigation Certificate</h4>
-								<p style="color: rgb(255, 167, 34);" class="position-name">Craw Security</p>
-								<p class="mute-text"><a
-										href="https://drive.google.com/file/d/1Jy9QNBK2PJe-kAzlV7afrm-FEiydSU9O/view"
-										target="_blank">Verify Certificate</a></p>
-								<p class="mute-text">Credential ID: CRAWEN-6827881/L-7 </p>
-								<p class="mute-text">June 2021</p>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Mobile Application Security</h4>
-								<p style="color: goldenrod;" class="position-name">Craw Security</p>
-								<p class="mute-text"><a
-										href="https://drive.google.com/file/d/17NiJBNHiGC-mkWvf_8j8qYNQLRKRM4Dm/view"
-										target="_blank">Verify Certificate</a></p>
-								<p class="mute-text">Certification ID : CRAWEN-6827881/L6</p>
-								<p class="mute-text">August 2021</p>
-
-							</div>
-						</div>
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Certified AppSec Practitioner (CAP)</h4>
-								<p style="color: rgb(255, 167, 34);" class="position-name">The SecOps Group</p>
-								<p class="mute-text"><a
-										href="https://drive.google.com/file/d/1ieRDoH8YmijUHyp6XzpVSUNuldZ8Cd4j/view?usp=sharing"
-										target="_blank">Verify Certificate</a></p>
-								<p class="mute-text">Credential ID 6886416</p>
-								<p class="mute-text">Dec 2022</p>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company"> Foundation Level Threat intelligence Analyst</h4>
-								<p style="color: goldenrod;" class="position-name">Arcx</p>
-								<p class="mute-text"><a
-										href="https://arcx.io/verify-certificate?id=322b2ccc98c03fe4875e4525a13b32faf52beff3&k=ed5e6c07d3d14868ad9062e427bc9c25"
-										target="_blank">Verify Certificate</a></p>
-								<p class="mute-text">Certification ID : 322b2ccc98c03fe4875e4525a13b32faf52beff3</p>
-								<p class="mute-text">October 2023</p>
-							</div>
-						</div>
-
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company"> Cybersecurity Job Simulation</h4>
-								<p style="color: goldenrod;" class="position-name">Telstra</p>
-								<p class="mute-text"><a
-										href="https://drive.google.com/file/d/1vhPjNqH6OjXX2ysvzCFZ7wsjDyjcKMwu/view"
-										target="_blank">Verify Certificate</a></p>
-								<p class="mute-text">Certification ID : 6cpbX3doodyTNMJr7</p>
-								<p class="mute-text">September 2023</p>
-							</div>
-						</div>
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Gurugram Police Cyber Security (GPCSSI2021)</h4>
-								<p style="color: goldenrod;" class="position-name">SafeHouse Tech </p>
-								<p class="mute-text"><a
-										href="https://drive.google.com/file/d/1x-X6YhKfMnXY3od_hsQC6tP1MGP9f45S/view"
-										target="_blank"></a></p>
-								<p class="mute-text">July 2021</p>
-							</div>
-						</div>
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Splunk Engineer</h4>
-								<p style="color: goldenrod;" class="position-name">LetsDefend</p>
-								<p class="mute-text"><a
-										href="https://app.letsdefend.io/my-badges/detail/2bf769cc-148b-470a-803e-eb6250fc6807"
-										target="_blank"></a></p>
-								<p class="mute-text">October 2023</p>
-							</div>
-						</div>
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">API Penetration Testing</h4>
-								<p style="color: goldenrod;" class="position-name">Certificate</p>
-							</div>
-						</div>
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Certified Red Team Analyst (CRTA)</h4>
-								<p style="color: goldenrod;" class="position-name">Certificate</p>
-							</div>
-						</div>
-						<div class="col-md-6">
-							<div class="experience-single">
-								<h4 class="company">Certified Red Team Professional (CRTP)</h4>
-								<p style="color: goldenrod;" class="position-name">Certificate</p>
-							</div>
-						</div>
-
-
-					</div>
+				<div class="glass card info-card">
+					<span class="card-icon">✉</span>
+					<h3 class="mini-title">Acknowledgements</h3>
+					<p>Drexel University (Sep 2022) · Duke University (Apr 2022) · Axway (Jan 2023)</p>
+					<p class="muted">Appreciation letter, Drexel University.</p>
 				</div>
-			</div>
-			<!-- end of certs-wrapper -->
-
-			<!-- begin of education-wrapper -->
-			<div id="education" class="wrapper education-wrapper">
-				<div class="container-fluid">
-					<div class="row">
-						<div class="col-md-12">
-							<!-- section heading -->
-							<h3 class="wrapper-heading">Education</h3>
-						</div>
-						<div class="col-lg-4 col-md-6 col-sm-6">
-							<div class="education-single">
-								<h4 class="course-name">Intermediate (10+2)</h4>
-								<p class="institute">Government School</br> Delhi</p>
-								<p class="mute-text">2018 - 2020</p>
-							</div>
-						</div>
-
-						<div class="col-lg-4 col-md-6 col-sm-6">
-							<div class="education-single">
-								<h4 class="course-name"> Cyber Security Diploma</h4>
-								<p class="institute">Craw Security </br> Delhi </p>
-								<p class="mute-text">Sep 2020 - Aug 2021</p>
-							</div>
-						</div>
-						<div class="col-lg-4 col-md-6 col-sm-6">
-							<div class="education-single">
-								<h4 class="course-name">Bachelor of Computer Application (BCA)</h4>
-								<p class="institute"> Mewar Institute of Management </br> India </p>
-								<p class="mute-text">2021 - 2024</p>
-							</div>
-						</div>
-
-					</div>
+				<div class="glass card info-card">
+					<span class="card-icon">⌘</span>
+					<h3 class="mini-title">Community</h3>
+					<p>OSS.GG Hackathon — identified and reported critical vulnerabilities, earning industry recognition.</p>
 				</div>
 			</div>
 
-
-			<!-- end of education-wrapper -->
-
-			<!-- begin of achivements-wrapper -->
-			<div id="achievements" class="wrapper achivements-wrapper">
-				<div class="container-fluid">
-
-					<div class="container-fluid">
-						<div class="row">
-							<div class="col-md-12">
-								<h3 class="wrapper-heading">Achievements</h3>
-							</div>
-							<div class="col-md-6">
-								<div class="experience-single">
-									<h4 class="company">Hall of Fame </h4>
-									<!-- <h4 style="color: goldenrod;" class="position-name"><b>Company </b> <b style="color:darkcyan"> &nbsp; Last Time  </b> <a href="https://r0x5r.github.io/blog/" >  Links</a></h4> -->
-									<h4 style="color: goldenrod;" class="position-name"><b>Apple *8&nbsp;</b> <b
-											style="color:darkcyan"> 2021-2023 </b> <a
-											href="https://support.apple.com/en-us/HT201536"> Check
-											here!</a></h4>
-									<h4 style="color: goldenrod;" class="position-name"><b>&nbsp;REDHAT INC</b> <b
-											style="color:darkcyan"> July 2022 </b> <a
-											href="https://access.redhat.com/articles/66234"> Check
-											here!</a></h4>
-									<h4 style="color: goldenrod;" class="position-name"><b>&nbsp;NVIDIA</b> <b
-											style="color:darkcyan"> October 2022 </b> <a
-											href="https://www.nvidia.com/en-us/security/"> Check
-											here!</a></h4>
-									<h4 style="color: goldenrod;" class="position-name"><b>&nbsp;50+ Acknowledgments
-										worldwide</b></h4>
-									<h4 style="color: goldenrod;" class="position-name"><b>&nbsp;Duke University</b>
-										<b style="color:darkcyan"> April 2022 </b> <a
-											href="https://security.duke.edu/news-alerts/duke-recognizes-responsible-disclosure-63">
-											Check
-											here!</a>
-									</h4>
-
-
-								</div>
-							</div>
-
-
-
-							<div class="col-md-6">
-								<div class="experience-single">
-									<h4 class="company">Acknowledgement </h4>
-									<!-- <h4 style="color: goldenrod;" class="position-name"><b>Company </b> <b style="color:darkcyan"> &nbsp; Last Time  </b> <a href="https://r0x5r.github.io/blog/" >  Links</a></h4> -->
-									<h4 style="color: goldenrod;" class="position-name">
-										<b>Axway.com</b>
-										<b style="color: darkcyan">Jan 2023</b>
-										<a
-											href="https://docs.google.com/document/d/1rm31-LAL6aS7StAfwiSlySNij3n2YCVy/edit">Check
-											here!</a>
-									</h4>
-
-									<h4 style="color: goldenrod;" class="position-name">
-										<b>Drexel Edu&nbsp;</b>
-										<b style="color:darkcyan"> Sep 2022 </b> <a
-											href="https://drive.google.com/file/d/1pnmtMO6X2Hdz7CBkBCCYRrqp9GUbFzYe/view?usp=sharing">
-											Check
-											here!</a>
-									</h4>
-									<h4 style="color: goldenrod;" class="position-name"><b>Lenovo&nbsp;</b> <b
-											style="color:darkcyan"> May 2022 </b> <a
-											href=https://drive.google.com/file/d/1-GZy0CFOcos0hkX4ujPYMoPFtft4UU2Z/view?usp=sharing">
-											Check
-											here!</a>
-									</h4>
-
-								</div>
-							</div>
-
-
-							<div class="col-md-6">
-								<div class="experience-single">
-									<h4 class="company">Publications </h4>
-									<h4 style="color: goldenrod;" class="position-name"><b>CVE-2022-3774 </b>
-										<b style="color:darkcyan"> &nbsp; </b> <a
-											href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-3774"> Check
-											here!</a>
-									</h4>
-									<h4 style="color: goldenrod;" class="position-name"><b>CVE-2023-5302
-											<a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=2023-5302"> Check
-												here!</a></h4>
-
-								</div>
-							</div>
-
-
-						</div>
-
-					</div>
-
-				</div>
-
-			</div>
-			</br></br>
-
-			<!-- begin of contact-wrapper -->
-			<div id="contact" class="wrapper contact-wrapper">
-				<div class="container-fluid">
-					<div class="row">
-						<div class="col-md-12">
-							<!-- section heading -->
-							<h3 class="wrapper-heading">Contact Us </h3>
-							<p><b>Please consider to drop querry for additional info !</b></p>
-						</div>
-						<div class="col-lg-12 col-md-12">
-							<div class="contact-info">
-								<p><span class="ti-email"></span>sharmarohit64187@gmail.com</p>
-								<p><span class="ti-email"></span>kalinux568@gmail.com</p>
-								<p><span class="ti-mobile"></span>+91 7827066623</p>
-								<p><span class="ti-location-pin"></span>Delhi, India</p>
-
-							</div>
-						</div>
-					</div>
+			<div class="cert-block">
+				<h3 class="mini-title">Certifications</h3>
+				<div class="cert-grid">
+					<div class="glass card cert"><b>CEH Practical</b><span>EC-Council · 2024</span></div>
+					<div class="glass card cert"><b>API Penetration Testing</b><span>Certificate</span></div>
+					<div class="glass card cert"><b>CAP</b><span>Certified AppSec Practitioner</span></div>
+					<div class="glass card cert"><b>CRTA</b><span>Certified Red Team Analyst</span></div>
+					<div class="glass card cert"><b>CRTP</b><span>Certified Red Team Professional</span></div>
+					<div class="glass card cert"><b>Advanced Networking</b><span>Craw Security · 2020</span></div>
+					<div class="glass card cert"><b>Web Application Security</b><span>Craw Security · 2020</span></div>
+					<div class="glass card cert"><b>Python</b><span>Craw Security · 2021</span></div>
+					<div class="glass card cert"><b>Penetration Testing &amp; Security Analyst</b><span>Craw Security · 2021</span></div>
+					<div class="glass card cert"><b>Cyber Forensics &amp; Investigation</b><span>Craw Security · 2021</span></div>
+					<div class="glass card cert"><b>Mobile Application Security</b><span>Craw Security · 2021</span></div>
+					<div class="glass card cert"><b>Foundation Level Threat Intelligence Analyst</b><span>Arcx · 2023</span></div>
+					<div class="glass card cert"><b>Cybersecurity Job Simulation</b><span>Telstra · 2023</span></div>
+					<div class="glass card cert"><b>GPCSSI 2021</b><span>Gurugram Police Cyber Security</span></div>
+					<div class="glass card cert"><b>Splunk Engineer</b><span>LetsDefend · 2023</span></div>
 				</div>
 			</div>
+
+			<div class="edu-block">
+				<h3 class="mini-title">Education</h3>
+				<div class="cards-grid">
+					<div class="glass card info-card"><b>BCA</b><p>Mewar Institute of Management · 2021–2024</p></div>
+					<div class="glass card info-card"><b>Cyber Security Diploma</b><p>Craw Security, Delhi · Sep 2020 – Aug 2021</p></div>
+					<div class="glass card info-card"><b>Intermediate (10+2)</b><p>Government School, Delhi · 2018–2020</p></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Contact -->
+		<section class="section reveal" id="contact">
+			<div class="section-head">
+				<span class="section-num">05</span>
+				<h2 class="section-title">Let's <span>connect</span></h2>
+				<p class="section-sub">Open to collaborations, projects and interesting problems.</p>
+			</div>
+			<div class="glass card contact-card">
+				<div>
+					<p class="muted">Drop a line — I usually reply within a day or two.</p>
+					<div class="contact-list">
+						<a href="mailto:sharmarohit64187@gmail.com"><span>Email</span><b>sharmarohit64187@gmail.com ↗</b></a>
+						<a href="mailto:kalinux568@gmail.com"><span>Alt email</span><b>kalinux568@gmail.com ↗</b></a>
+						<a href="tel:+917827066623"><span>Phone</span><b>+91 7827066623 ↗</b></a>
+					</div>
+				</div>
+				<div class="contact-social">
+					<a href="https://github.com/r0x5r" target="_blank" rel="noopener">GitHub ↗</a>
+					<a href="https://www.linkedin.com/in/r0x5r/" target="_blank" rel="noopener">LinkedIn ↗</a>
+					<a href="https://twitter.com/ROHITSH42367350" target="_blank" rel="noopener">X / Twitter ↗</a>
+					<a href="https://r0x5r.medium.com" target="_blank" rel="noopener">Medium ↗</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<span>© <span id="year">2026</span> Rohit Sharma · Built for the curious.</span>
+			<a href="#body">Back to top ↑</a>
 		</div>
-		<!-- end of contact-wrapper -->
-		<div id="contact" class="wrapper contact-wrapper">
-			<!-- begin of contact-wrapper -->
-			<footer class="wrapper footer-wrapper">
-				<div class="container-fluid">
-					<div class="col-md-12 text-center">
-						<div class="footer-social">
-							<a href="https://twitter.com/ROHITSH42367350" target="_blank">Twitter</a>
-							<a href="https://github.com/r0x5r" target="_blank">Github</a>
-							<a href="https://www.linkedin.com/in/r0x5r/" target="_blank">Linkedin</a>
-						</div>
-						<p style="color: rgba(251, 251, 251, 0.89); font-size: 20px; box-shadow: rgb(228, 255, 202);"
-							class="footer-copyright"><strong>© Copyright 2026 - Rohit Sharma</strong></p>
-						Designed by <a href="https://0xkayala.github.io/" target="_blank">Satya Prakash</a>
-					</div>
-				</div>
-			</footer>
-			<!-- end of contact-wrapper -->
+	</footer>
 
-			<!-- scroll-to top -->
-			<a class="default-btn scroll-to-top" href="#body"><span class="ti-angle-up "></span></a>
-
-		</div>
-		<!-- end of main-content -->
-	</div>
-	<!-- end of main-wrapper -->
-
-	<!-- All JS -->
-	<script src="js/jquery-3.3.1.min.js"></script>
-	<script src="js/plugins.js"></script>
 	<script src="js/main.js"></script>
-
 </body>
 
 </html>
