@@ -217,12 +217,13 @@ button { font-family: inherit; }
 	width: 44px; height: 44px;
 	display: inline-grid;
 	place-items: center;
-	border: 1px solid var(--border);
+	border: 1px solid var(--border-strong);
 	border-radius: 10px;
 	font-family: var(--mono);
 	font-size: 12px;
-	color: var(--muted);
-	background: var(--surface);
+	font-weight: 600;
+	color: var(--text);
+	background: var(--surface-strong);
 	transition: color 0.2s, border-color 0.2s, transform 0.2s;
 }
 
@@ -647,13 +648,18 @@ button { font-family: inherit; }
 .footer-inner a { color: var(--accent); }
 
 /* ---------- Reveal animation ---------- */
-.reveal {
-	opacity: 0;
-	transform: translateY(28px);
-	transition: opacity 0.7s ease, transform 0.7s ease;
+/* Sections are ALWAYS visible — no hidden state at all.
+   JS adds .in-view purely as a subtle one-time enhancement. */
+.reveal { opacity: 1; transform: none; }
+
+.js .reveal.in-view {
+	animation: rise 0.6s ease-out both;
 }
 
-.reveal.visible { opacity: 1; transform: none; }
+@keyframes rise {
+	from { opacity: 0; transform: translateY(18px); }
+	to   { opacity: 1; transform: none; }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {

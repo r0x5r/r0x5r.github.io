@@ -3,6 +3,10 @@
 (function () {
 	'use strict';
 
+	// Mark JS as active — CSS uses this to enable reveal animations.
+	// Without JS every section stays fully visible (fail-safe).
+	document.documentElement.classList.add('js');
+
 	// Footer year
 	var yearEl = document.getElementById('year');
 	if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -38,21 +42,20 @@
 		});
 	}
 
-	// Scroll reveal
-	var reveals = document.querySelectorAll('.reveal');
+	// Scroll reveal — purely decorative. Content is never hidden by JS;
+	// the observer only adds a one-time subtle animation class.
 	if ('IntersectionObserver' in window) {
+		var reveals = document.querySelectorAll('.reveal');
 		var io = new IntersectionObserver(function (entries) {
 			entries.forEach(function (entry) {
 				if (entry.isIntersecting) {
-					entry.target.classList.add('visible');
+					entry.target.classList.add('in-view');
 					io.unobserve(entry.target);
 				}
 			});
-		}, { threshold: 0.08 });
+		}, { threshold: 0.05 });
 
 		reveals.forEach(function (el) { io.observe(el); });
-	} else {
-		reveals.forEach(function (el) { el.classList.add('visible'); });
 	}
 
 	// Animated stat counters
